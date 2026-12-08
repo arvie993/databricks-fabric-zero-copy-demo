@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Expected output from the synthetic sales and churn demo</title>
+  <desc id="desc">From January through March 2025, the seed has 19,600 US dollars in revenue, 16 transactions, 33 units, and 9.01 percent weighted churn. A table shows rates by month and segment.</desc>
+  <rect x="1" y="1" width="1118" height="498" rx="20" fill="#f5f8fc" stroke="#d9e2ee" stroke-width="2"/>
+  <g font-family="system-ui, Segoe UI, Arial, sans-serif" fill="#13253d">
+    <rect x="34" y="29" width="153" height="28" rx="14" fill="#e1f2ed"/>
+    <text x="110" y="48" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.1" fill="#006d63">SYNTHETIC DATA</text>
+    <text x="34" y="99" font-size="32" font-weight="700">Sales and churn, January to March 2025</text>
+    <g fill="#fff" stroke="#d9e2ee">
+      <rect x="34" y="125" width="248" height="91" rx="12"/>
+      <rect x="302" y="125" width="248" height="91" rx="12"/>
+      <rect x="570" y="125" width="248" height="91" rx="12"/>
+      <rect x="838" y="125" width="248" height="91" rx="12"/>
+    </g>
+    <g font-size="14" fill="#415770">
+      <text x="52" y="153">Total revenue (USD)</text>
+      <text x="320" y="153">Transactions</text>
+      <text x="588" y="153">Units sold</text>
+      <text x="856" y="153">Weighted churn</text>
+    </g>
+    <g font-size="32" font-weight="700" fill="#006d63">
+      <text x="52" y="193">$19,600</text>
+      <text x="320" y="193">16</text>
+      <text x="588" y="193">33</text>
+      <text x="856" y="193">9.01%</text>
+    </g>
+    <text x="34" y="254" font-size="20" font-weight="700">Monthly churn by segment</text>
+    <rect x="34" y="271" width="1052" height="165" rx="12" fill="#fff" stroke="#d9e2ee"/>
+    <path d="M46 272H1074a11 11 0 0 1 11 11v30H35v-30a11 11 0 0 1 11-11Z" fill="#e8f5f1"/>
+    <path d="M35 354H1085M35 395H1085" stroke="#d9e2ee"/>
+    <g font-size="15" font-weight="700">
+      <text x="53" y="298">Snapshot</text>
+      <text x="503" y="298" text-anchor="end">Enterprise</text>
+      <text x="780" y="298" text-anchor="end">Mid-Market</text>
+      <text x="1066" y="298" text-anchor="end">SMB</text>
+    </g>
+    <g font-size="16">
+      <text x="53" y="339">January 2025</text>
+      <text x="53" y="380">February 2025</text>
+      <text x="53" y="421">March 2025</text>
+      <g text-anchor="end">
+        <text x="503" y="339">3.23%</text><text x="780" y="339">13.04%</text><text x="1066" y="339">16.67%</text>
+        <text x="503" y="380">3.03%</text><text x="780" y="380">12.50%</text><text x="1066" y="380">15.38%</text>
+        <text x="503" y="421">2.50%</text><text x="780" y="421">13.79%</text><text x="1066" y="421">17.65%</text>
+      </g>
+    </g>
+    <text x="34" y="471" font-size="14" fill="#415770">Illustration, not a product screenshot. Churn = churned / (active + churned).</text>
+  </g>
+</svg>

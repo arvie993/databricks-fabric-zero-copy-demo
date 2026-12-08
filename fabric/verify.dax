@@ -1,0 +1,9 @@
+EVALUATE
+ROW(
+    "Total Revenue", [Total Revenue],
+    "Transactions", [# Transactions],
+    "Total Units", [Total Units],
+    "Active Customers", [# Active Customers],
+    "Churned Customers", [# Churned Customers],
+    "Churn Rate", [Churn Rate]
+)

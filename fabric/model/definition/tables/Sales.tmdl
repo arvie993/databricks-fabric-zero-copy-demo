@@ -1,0 +1,48 @@
+/// One row per transaction; revenue is already recorded in USD.
+table Sales
+
+	measure 'Total Revenue' = SUM('Sales'[Revenue])
+		formatString: $#,##0.00
+
+	measure '# Transactions' = COUNTROWS('Sales')
+		formatString: #,##0
+
+	measure 'Total Units' = SUM('Sales'[Quantity])
+		formatString: #,##0
+
+	column 'Sale ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: sale_id
+
+	column 'Sale Date'
+		dataType: dateTime
+		sourceColumn: sale_date
+
+	column 'Customer ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column Product
+		dataType: string
+		sourceColumn: product
+
+	column Quantity
+		dataType: int64
+		isHidden
+		sourceColumn: quantity
+
+	column Revenue
+		dataType: decimal
+		isHidden
+		sourceColumn: revenue
+
+	partition Sales = entity
+		mode: directLake
+		source
+			entityName: sales
+			schemaName: zero_copy_demo
+			expressionSource: 'DirectLake - Databricks Demo'

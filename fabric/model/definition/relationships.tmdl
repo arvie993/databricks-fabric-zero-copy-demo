@@ -1,0 +1,3 @@
+relationship 'Sales to Customer'
+	fromColumn: Sales.'Customer ID'
+	toColumn: Customer.'Customer ID'

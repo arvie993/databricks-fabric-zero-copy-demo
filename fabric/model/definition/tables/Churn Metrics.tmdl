@@ -1,0 +1,41 @@
+/// One row per month and segment. Snapshots are not linked to customer-level sales.
+table 'Churn Metrics'
+
+	/// Active counts summed across the selected snapshots, not distinct customers.
+	measure '# Active Customers' = SUM('Churn Metrics'[Active Customers])
+		formatString: #,##0
+
+	/// Churned counts summed across the selected snapshots.
+	measure '# Churned Customers' = SUM('Churn Metrics'[Churned Customers])
+		formatString: #,##0
+
+	/// Churned divided by active plus churned for the selected snapshots.
+	measure 'Churn Rate' = DIVIDE([# Churned Customers], [# Active Customers] + [# Churned Customers])
+		formatString: 0.00%
+
+	column Month
+		dataType: dateTime
+		formatString: yyyy-MM
+		sourceColumn: month_start
+
+	/// Use this segment for churn questions, not the Customer dimension.
+	column Segment
+		dataType: string
+		sourceColumn: segment
+
+	column 'Active Customers'
+		dataType: int64
+		isHidden
+		sourceColumn: active_customers
+
+	column 'Churned Customers'
+		dataType: int64
+		isHidden
+		sourceColumn: churned_customers
+
+	partition 'Churn Metrics' = entity
+		mode: directLake
+		source
+			entityName: churn_metrics
+			schemaName: zero_copy_demo
+			expressionSource: 'DirectLake - Databricks Demo'

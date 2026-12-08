@@ -1,0 +1,24 @@
+/// One row per synthetic customer ID. No names or contact details are stored.
+table Customer
+
+	column 'Customer ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	/// Use this segment for sales questions.
+	column Segment
+		dataType: string
+		sourceColumn: segment
+
+	column Region
+		dataType: string
+		sourceColumn: region
+
+	partition Customer = entity
+		mode: directLake
+		source
+			entityName: customers
+			schemaName: zero_copy_demo
+			expressionSource: 'DirectLake - Databricks Demo'
