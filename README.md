@@ -29,6 +29,12 @@ Open [`databricks/seed.sql`](databricks/seed.sql) in the Databricks SQL editor. 
 | `sales` | One row per transaction, with product, units, and USD revenue | 16 |
 | `churn_metrics` | One row per month and segment, with active and churned counts | 9 |
 
+### Optional: expand the synthetic source data
+
+[`databricks/append-medium-data.sql`](databricks/append-medium-data.sql) is an optional, insert-only expansion for the existing demo tables. Before running it, replace its catalog and schema placeholders, review the preflight counts, reserved ID ranges, and churn-month range, and confirm the tables have the documented columns. Starting from the seed's 8 customers, 16 sales, and 9 snapshots, it adds enough deterministic synthetic rows to reach **1,000 customers, 10,000 sales, and 36 monthly segment snapshots**. It uses `MERGE` to insert only missing keys, does not update or delete existing rows, and leaves any optional customer-name column unset. Re-running it is safe.
+
+Afterward, wait for the mirrored catalog to sync, refresh the semantic model, and verify the live totals. The fixed answer values below describe the small starter seed and will differ after expansion.
+
 ### 2. Mirror the catalog into Fabric
 
 In your Fabric workspace, select **New item > Mirrored Azure Databricks catalog**. Connect to your Databricks workspace, then select only `zero_copy_demo` and its three tables. For source storage that supports the standard shortcut path, leave the optional **Network Security** ADLS connection unset so the shortcuts can use Databricks-vended credentials. If your ADLS Gen2 storage is firewall protected, follow Microsoft's [network security setup](https://learn.microsoft.com/en-us/fabric/mirroring/azure-databricks-tutorial#enable-network-security-access-for-your-azure-data-lake-storage-gen2-account) instead. It has separate workspace identity and trusted access requirements.
